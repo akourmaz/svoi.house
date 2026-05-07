@@ -2,12 +2,33 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0c">
 <title>КП для svoi.house — The Method Kurmaz</title>
+
+<!-- Open Graph (для превью при отправке ссылки в Telegram / мессенджерах) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Комплексный маркетинг для svoi.house — The Method Kurmaz">
+<meta property="og:description" content="Пилот 2 недели бесплатно. Кейс СИЖ — большинство запросов в ТОП-3 Яндекса. The Method Kurmaz, 11+ лет в SEO.">
+<meta property="og:url" content="https://akourmaz.github.io/svoi.house/">
+<meta property="og:image" content="https://akourmaz.github.io/svoi.house/images/Screenshot_1.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="660">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="The Method Kurmaz">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Apple PWA / iOS home screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="КП svoi.house">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --bg: #0a0a0c;
@@ -24,36 +45,66 @@
     --accent-bg: rgba(16, 185, 129, 0.08);
     --accent-bg-strong: rgba(16, 185, 129, 0.14);
     --accent-border: rgba(16, 185, 129, 0.4);
+
+    --pad-x: clamp(20px, 5vw, 48px);
+    --pad-y: clamp(28px, 6vw, 56px);
+    --gap: clamp(12px, 2vw, 16px);
+    --radius: 14px;
+    --radius-lg: 16px;
+
+    color-scheme: dark;
+    accent-color: var(--accent);
   }
+
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  *:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     margin: 0;
+    min-height: 100dvh;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 16px;
+    font-size: clamp(15px, 0.4vw + 14px, 16px);
     line-height: 1.65;
     color: var(--text-2);
     background: var(--bg);
     background-image:
-      radial-gradient(1000px 600px at 90% -10%, rgba(16, 185, 129, 0.06), transparent 60%),
-      radial-gradient(800px 500px at -10% 110%, rgba(16, 185, 129, 0.04), transparent 60%);
+      radial-gradient(60vw 50vh at 90% -10%, rgba(16, 185, 129, 0.06), transparent 60%),
+      radial-gradient(50vw 40vh at -10% 110%, rgba(16, 185, 129, 0.04), transparent 60%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    /* iOS safe areas */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
+
   .page {
     max-width: 860px;
-    margin: 0 auto;
-    padding: 56px 48px;
+    margin-inline: auto;
+    padding: var(--pad-y) var(--pad-x);
+    padding-block-end: max(var(--pad-y), env(safe-area-inset-bottom));
   }
+
   header.hero {
     border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-    margin-bottom: 40px;
+    padding-bottom: clamp(16px, 3vw, 24px);
+    margin-bottom: clamp(28px, 5vw, 40px);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: clamp(8px, 2vw, 16px);
   }
   .brand {
     display: flex;
@@ -65,7 +116,7 @@
     align-items: center;
     gap: 10px;
     font-weight: 700;
-    font-size: 18px;
+    font-size: clamp(16px, 1vw + 14px, 18px);
     letter-spacing: -0.01em;
     color: var(--text);
   }
@@ -76,117 +127,134 @@
     background: var(--accent);
     display: inline-block;
     box-shadow: 0 0 12px var(--accent);
+    flex-shrink: 0;
   }
   .brand .sub {
     color: var(--muted);
-    font-size: 14px;
+    font-size: clamp(13px, 0.5vw + 11px, 14px);
   }
   .meta {
     text-align: right;
     color: var(--muted);
-    font-size: 14px;
+    font-size: clamp(13px, 0.5vw + 11px, 14px);
     line-height: 1.5;
   }
   .meta strong { color: var(--text); display: block; }
+
   h1 {
-    font-size: 38px;
+    font-size: clamp(26px, 4vw + 14px, 40px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin: 0 0 12px;
+    line-height: 1.1;
+    margin: 0 0 clamp(8px, 2vw, 16px);
     color: var(--text);
+    text-wrap: balance;
   }
   h1 .accent { color: var(--accent-light); }
+
   .lead {
-    font-size: 18px;
+    font-size: clamp(16px, 0.6vw + 14px, 18px);
     color: var(--muted);
-    margin: 0 0 48px;
+    margin: 0 0 clamp(32px, 6vw, 48px);
     max-width: 660px;
+    text-wrap: pretty;
   }
+
   h2 {
-    font-size: 22px;
+    font-size: clamp(20px, 1vw + 18px, 22px);
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin: 56px 0 20px;
+    margin: clamp(40px, 7vw, 56px) 0 clamp(16px, 3vw, 20px);
     padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
     color: var(--text);
+    text-wrap: balance;
+    scroll-margin-top: 24px;
   }
   h2:first-of-type { margin-top: 0; }
-  p { margin: 0 0 16px; }
+
+  p { margin: 0 0 16px; text-wrap: pretty; }
   ul, ol {
     margin: 0 0 16px;
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
   li { margin-bottom: 10px; }
   li::marker { color: var(--accent-light); font-weight: 600; }
   strong { color: var(--text); font-weight: 600; }
-  a { color: var(--accent-light); text-decoration: none; border-bottom: 1px dotted rgba(52, 211, 153, 0.5); }
-  a:hover { border-bottom-color: var(--accent-light); color: var(--accent); }
+  a {
+    color: var(--accent-light);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(52, 211, 153, 0.5);
+    /* increase tap target */
+    -webkit-touch-callout: default;
+  }
+  @media (hover: hover) {
+    a:hover { border-bottom-color: var(--accent-light); color: var(--accent); }
+  }
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin: 24px 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: var(--gap);
+    margin: clamp(20px, 4vw, 28px) 0;
   }
   .stat {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    transition: border-color 0.2s;
+    border-radius: var(--radius);
+    padding: clamp(16px, 3vw, 22px);
+    transition: border-color 0.2s, transform 0.2s;
   }
-  .stat:hover { border-color: var(--border-strong); }
+  @media (hover: hover) {
+    .stat:hover { border-color: var(--border-strong); }
+  }
   .stat .num {
-    font-size: 32px;
+    font-size: clamp(24px, 3vw + 16px, 32px);
     font-weight: 700;
     color: var(--text);
     letter-spacing: -0.02em;
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
   }
   .stat.danger .num { color: #f87171; }
   .stat.success .num { color: var(--accent-light); }
   .stat .num .small {
-    font-size: 18px;
+    font-size: 0.6em;
     color: var(--muted);
     font-weight: 500;
   }
   .stat .label {
-    font-size: 13px;
+    font-size: clamp(12px, 0.5vw + 10px, 13px);
     color: var(--muted);
     margin-top: 6px;
     line-height: 1.4;
   }
 
-  .findings li {
-    color: var(--text-2);
-  }
-
   .pilot-card {
     background: var(--accent-bg);
     border: 1px solid var(--accent-border);
-    border-radius: 16px;
-    padding: 32px 36px;
-    margin: 28px 0;
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 36px);
+    margin: clamp(24px, 4vw, 32px) 0;
     position: relative;
   }
   .pilot-card .badge {
     position: absolute;
     top: -12px;
-    left: 28px;
+    inset-inline-start: clamp(16px, 4vw, 28px);
     background: var(--accent);
     color: #06231a;
     font-size: 12px;
     font-weight: 700;
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: 999px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .pilot-card h3 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: clamp(18px, 1vw + 16px, 20px);
     font-weight: 700;
     color: var(--text);
   }
@@ -198,17 +266,18 @@
   }
   .pilot-steps li {
     counter-increment: step;
-    padding: 14px 0 14px 44px;
+    padding: clamp(12px, 2vw, 14px) 0 clamp(12px, 2vw, 14px) 44px;
     position: relative;
     border-top: 1px solid rgba(16, 185, 129, 0.18);
     margin: 0;
     color: var(--text-2);
+    min-height: 44px; /* tap target */
   }
   .pilot-steps li:first-child { border-top: none; }
   .pilot-steps li::before {
     content: counter(step);
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 12px;
     width: 28px;
     height: 28px;
@@ -227,8 +296,8 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
-    padding: 20px 24px;
-    margin: 20px 0;
+    padding: clamp(16px, 3vw, 24px);
+    margin: clamp(16px, 3vw, 20px) 0;
     border-radius: 0 12px 12px 0;
   }
   .principle .tag, .approach-card .tag {
@@ -254,29 +323,33 @@
     border: 1px solid var(--border-strong);
     color: var(--text-2);
     font-size: 13px;
-    padding: 5px 12px;
-    border-radius: 20px;
+    padding: 6px 12px;
+    border-radius: 999px;
     font-weight: 500;
+    line-height: 1.3;
   }
 
-  .growth {
-    margin: 16px 0;
-  }
+  .growth { margin: clamp(16px, 3vw, 20px) 0; }
   .growth-item {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 22px;
+    padding: clamp(16px, 3vw, 22px);
     margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  @media (hover: hover) {
+    .growth-item:hover { border-color: var(--border-strong); }
   }
   .growth-item h4 {
     margin: 0 0 6px;
     color: var(--text);
-    font-size: 16px;
+    font-size: clamp(15px, 0.5vw + 14px, 16px);
     font-weight: 600;
     display: flex;
     align-items: center;
     gap: 10px;
+    text-wrap: balance;
   }
   .growth-item h4::before {
     content: "";
@@ -290,54 +363,60 @@
   .growth-item p {
     margin: 0;
     color: var(--muted);
-    font-size: 15px;
+    font-size: clamp(14px, 0.5vw + 12px, 15px);
   }
 
   .case {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px 36px;
-    margin: 28px 0;
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 36px);
+    margin: clamp(24px, 4vw, 28px) 0;
   }
   .case h3 {
     margin: 0 0 12px;
-    font-size: 18px;
+    font-size: clamp(17px, 1vw + 14px, 18px);
     font-weight: 700;
     color: var(--text);
   }
   .case figure {
-    margin: 24px 0 0;
+    margin: clamp(20px, 4vw, 24px) 0 0;
   }
   .case figure img {
     width: 100%;
+    height: auto;
     border-radius: 10px;
     border: 1px solid var(--border);
     display: block;
     transition: border-color 0.2s, transform 0.2s;
+    background: var(--bg);
   }
   .case figure .img-link {
     display: block;
     border: none;
     cursor: zoom-in;
   }
-  .case figure .img-link:hover img {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .case figcaption a {
-    border-bottom: 1px dotted rgba(52, 211, 153, 0.5);
+  @media (hover: hover) {
+    .case figure .img-link:hover img {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
   }
   .case figcaption {
     font-size: 13px;
     color: var(--muted);
     margin-top: 10px;
     text-align: center;
+    text-wrap: balance;
   }
+  .case figcaption a {
+    border-bottom: 1px dotted rgba(52, 211, 153, 0.5);
+  }
+
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: clamp(10px, 2vw, 16px);
     font-size: 14px;
     margin: 12px 0;
     color: var(--text-2);
@@ -348,6 +427,7 @@
     height: 12px;
     border-radius: 3px;
     display: inline-block;
+    flex-shrink: 0;
   }
   .legend .green { background: #22c55e; }
   .legend .blue  { background: #3b82f6; }
@@ -356,9 +436,9 @@
   .contacts {
     background: linear-gradient(135deg, var(--surface-2), var(--surface));
     border: 1px solid var(--accent-border);
-    border-radius: 16px;
-    padding: 36px;
-    margin-top: 56px;
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 5vw, 36px);
+    margin-top: clamp(40px, 7vw, 56px);
     position: relative;
     overflow: hidden;
   }
@@ -379,26 +459,28 @@
     padding: 0;
   }
   .contacts .name {
-    font-size: 22px;
+    font-size: clamp(20px, 1vw + 18px, 22px);
     font-weight: 700;
     color: var(--text);
     margin-bottom: 4px;
   }
   .contacts .role {
     color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 24px;
+    font-size: clamp(13px, 0.5vw + 12px, 14px);
+    margin-bottom: clamp(16px, 3vw, 24px);
   }
   .contacts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px clamp(16px, 3vw, 24px);
   }
   .contacts .row {
     display: flex;
     flex-direction: column;
     gap: 4px;
     font-size: 15px;
+    min-height: 44px;
+    justify-content: center;
   }
   .contacts .row .label {
     color: var(--muted);
@@ -406,6 +488,9 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-weight: 600;
+  }
+  .contacts a {
+    word-break: break-word;
   }
 
   footer {
@@ -417,14 +502,50 @@
     text-align: center;
   }
 
-  @media (max-width: 720px) {
-    .page { padding: 32px 20px; }
-    h1 { font-size: 28px; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    header.hero { flex-direction: column; align-items: flex-start; }
-    .meta { text-align: left; }
-    .pilot-card, .case, .contacts { padding: 24px; }
+  /* Touch-only adjustments */
+  @media (hover: none) {
+    .stat, .growth-item, .case figure .img-link {
+      transition: none;
+    }
   }
+
+  /* Reduced motion accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Mobile (≤640px): finer adjustments */
+  @media (max-width: 640px) {
+    header.hero {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .meta { text-align: left; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .pilot-card .badge {
+      inset-inline-start: clamp(12px, 4vw, 16px);
+      font-size: 11px;
+      padding: 5px 12px;
+    }
+    .pilot-steps li {
+      padding-inline-start: 40px;
+    }
+    .legend {
+      gap: 12px;
+    }
+  }
+
+  /* Very narrow (≤380px): single-column stats */
+  @media (max-width: 380px) {
+    .stats { grid-template-columns: 1fr; }
+  }
+
+  /* Print (Ctrl+P → Save as PDF) */
   @media print {
     body {
       background: white;
@@ -452,7 +573,7 @@
   <header class="hero">
     <div class="brand">
       <span class="mark"><span class="dot"></span>The Method Kurmaz</span>
-      <span class="sub">Premium SEO &amp; Data-Driven Growth</span>
+      <span class="sub">Premium Marketing &amp; Data-Driven Growth</span>
     </div>
     <div class="meta">
       <strong>Коммерческое предложение</strong>
@@ -460,7 +581,7 @@
     </div>
   </header>
 
-  <h1>SEO для svoi.house — <span class="accent">пилот за 2 недели бесплатно</span></h1>
+  <h1>Комплексный маркетинг для svoi.house — <span class="accent">пилот за 2 недели бесплатно</span></h1>
   <p class="lead">
     Мы изучили ваш сайт и проанализировали двух прямых конкурентов в нише
     каркасных и префаб-домов в СПб и Ленобласти. Ниже — что нашли,
@@ -654,8 +775,15 @@
       квалификации.
     </p>
     <figure>
-      <a href="https://tpv.sr/uhNMUe-LI/" target="_blank" rel="noopener" class="img-link">
-        <img src="images/Screenshot_1.png" alt="Топвизор: динамика позиций по группе запросов «домокомплекты» — проект СИЖ">
+      <a href="https://tpv.sr/uhNMUe-LI/" target="_blank" rel="noopener" class="img-link" aria-label="Открыть живой отчёт Топвизора в новой вкладке">
+        <img
+          src="images/Screenshot_1.png"
+          alt="Топвизор: динамика позиций по группе запросов «домокомплекты» — проект СИЖ"
+          loading="lazy"
+          decoding="async"
+          width="1280"
+          height="660"
+        >
       </a>
       <figcaption>
         Топвизор · СИЖ · Yandex · Санкт-Петербург · группа «Домокомплекты» (22 запроса) ·
