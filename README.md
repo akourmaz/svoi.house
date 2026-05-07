@@ -2,7 +2,7 @@
 
 Коммерческое предложение от **The Method Kurmaz** для строительной компании svoi.house.
 
-Открыть: **[https://akourmaz.github.io/svoihouse/](https://akourmaz.github.io/svoihouse/)**
+Открыть: **[https://akourmaz.github.io/svoi.house/](https://akourmaz.github.io/svoi.house/)**
 
 ---
 
