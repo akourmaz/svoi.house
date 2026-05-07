@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>КП для svoi.house — The Method Kurmaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #15161a;
+    --surface-2: #1d1e24;
+    --surface-3: #25272e;
+    --text: #fafafa;
+    --text-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --accent: #10b981;
+    --accent-light: #34d399;
+    --accent-bg: rgba(16, 185, 129, 0.08);
+    --accent-bg-strong: rgba(16, 185, 129, 0.14);
+    --accent-border: rgba(16, 185, 129, 0.4);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-2);
+    background: var(--bg);
+    background-image:
+      radial-gradient(1000px 600px at 90% -10%, rgba(16, 185, 129, 0.06), transparent 60%),
+      radial-gradient(800px 500px at -10% 110%, rgba(16, 185, 129, 0.04), transparent 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 48px;
+  }
+  header.hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .brand .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .brand .mark .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .brand .sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .meta {
+    text-align: right;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .meta strong { color: var(--text); display: block; }
+  h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  h1 .accent { color: var(--accent-light); }
+  .lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 48px;
+    max-width: 660px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 56px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 16px; }
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+  }
+  li { margin-bottom: 10px; }
+  li::marker { color: var(--accent-light); font-weight: 600; }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent-light); text-decoration: none; border-bottom: 1px dotted rgba(52, 211, 153, 0.5); }
+  a:hover { border-bottom-color: var(--accent-light); color: var(--accent); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    transition: border-color 0.2s;
+  }
+  .stat:hover { border-color: var(--border-strong); }
+  .stat .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .stat.danger .num { color: #f87171; }
+  .stat.success .num { color: var(--accent-light); }
+  .stat .num .small {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .stat .label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .findings li {
+    color: var(--text-2);
+  }
+
+  .pilot-card {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .pilot-card .badge {
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    background: var(--accent);
+    color: #06231a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pilot-card h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pilot-steps {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    counter-reset: step;
+  }
+  .pilot-steps li {
+    counter-increment: step;
+    padding: 14px 0 14px 44px;
+    position: relative;
+    border-top: 1px solid rgba(16, 185, 129, 0.18);
+    margin: 0;
+    color: var(--text-2);
+  }
+  .pilot-steps li:first-child { border-top: none; }
+  .pilot-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--bg);
+    color: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .principle, .approach-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin: 20px 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .principle .tag, .approach-card .tag {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent-light);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .approach-card p { margin-bottom: 8px; }
+  .approach-card p:last-child { margin-bottom: 0; }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+  }
+  .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text-2);
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .growth {
+    margin: 16px 0;
+  }
+  .growth-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+  }
+  .growth-item h4 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .growth-item h4::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    flex-shrink: 0;
+  }
+  .growth-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .case {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin: 28px 0;
+  }
+  .case h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .case figure {
+    margin: 24px 0 0;
+  }
+  .case figure img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .case figure .img-link {
+    display: block;
+    border: none;
+    cursor: zoom-in;
+  }
+  .case figure .img-link:hover img {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .case figcaption a {
+    border-bottom: 1px dotted rgba(52, 211, 153, 0.5);
+  }
+  .case figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: center;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    margin: 12px 0;
+    color: var(--text-2);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend .sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .legend .green { background: #22c55e; }
+  .legend .blue  { background: #3b82f6; }
+  .legend .red   { background: #ef4444; }
+
+  .contacts {
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-top: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contacts::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-bg-strong), transparent 60%);
+    pointer-events: none;
+  }
+  .contacts > * { position: relative; }
+  .contacts h2 {
+    margin: 0 0 20px;
+    border: none;
+    padding: 0;
+  }
+  .contacts .name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .contacts .role {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px 24px;
+  }
+  .contacts .row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .contacts .row .label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 32px 20px; }
+    h1 { font-size: 28px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    header.hero { flex-direction: column; align-items: flex-start; }
+    .meta { text-align: left; }
+    .pilot-card, .case, .contacts { padding: 24px; }
+  }
+  @media print {
+    body {
+      background: white;
+      color: #0f172a;
+      background-image: none;
+    }
+    .page { padding: 24px; max-width: none; }
+    h1, h2, h3, h4, strong, .stat .num, .brand .mark, .meta strong, .contacts .name { color: #0f172a; }
+    .lead, .stat .label, .muted, .contacts .role, .contacts .row .label, .growth-item p, footer { color: #475569; }
+    .stat, .growth-item, .case, .principle, .approach-card, .contacts {
+      background: white;
+      border-color: #e2e8f0;
+    }
+    .pilot-card { background: #ecfdf5; border-color: #10b981; }
+    .pilot-steps li::before { background: white; }
+    a { color: #0f172a; }
+    header.hero, h2, h1, .pilot-card, .case, .contacts { page-break-inside: avoid; }
+    body { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="brand">
+      <span class="mark"><span class="dot"></span>The Method Kurmaz</span>
+      <span class="sub">Premium SEO &amp; Data-Driven Growth</span>
+    </div>
+    <div class="meta">
+      <strong>Коммерческое предложение</strong>
+      для svoi.house · 2026-05-07
+    </div>
+  </header>
+
+  <h1>SEO для svoi.house — <span class="accent">пилот за 2 недели бесплатно</span></h1>
+  <p class="lead">
+    Мы изучили ваш сайт и проанализировали двух прямых конкурентов в нише
+    каркасных и префаб-домов в СПб и Ленобласти. Ниже — что нашли,
+    что предлагаем сделать и куда сайт может расти.
+  </p>
+
+  <h2>Что мы увидели на сайте svoi.house</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">1&nbsp;140</div>
+      <div class="label">коммерческих запросов в нише, по которым ранжируется сайт</div>
+    </div>
+    <div class="stat success">
+      <div class="num">2.3<span class="small">%</span></div>
+      <div class="label">в ТОП-3 Яндекса</div>
+    </div>
+    <div class="stat success">
+      <div class="num">15.8<span class="small">%</span></div>
+      <div class="label">в ТОП-10</div>
+    </div>
+    <div class="stat danger">
+      <div class="num">84<span class="small">%</span></div>
+      <div class="label">уходят к конкурентам</div>
+    </div>
+  </div>
+
+  <ul class="findings">
+    <li>
+      <strong>Сайт в 4× меньше конкурентов:</strong> 171 страница против
+      739 у house-stroy.ru и 700 у сиж.рф. Конкуренты собирают long-tail
+      трафик через большое количество посадочных, которых у вас просто нет.
+    </li>
+    <li>
+      <strong>0 страниц по посёлкам и районам Ленобласти.</strong>
+      У сиж.рф — десятки страниц вида «построить дом в &lt;посёлке&gt;» и
+      <strong>190 страниц с реальными построенными объектами</strong>
+      (с фото, площадью и геолокацией). Это закрытая часть рынка, которую
+      вы сейчас не покрываете.
+    </li>
+    <li>
+      <strong>Не хватает базовой обвязки на коммерческих страницах:</strong>
+      на лендингах нет витрины проектов с ценами прямо на странице, на
+      блоге про ипотеку нет автора, дат и ответов на типичные вопросы
+      клиента — а в этой нише без таких сигналов в ТОП-10 не зайти.
+    </li>
+  </ul>
+
+  <h2>Наш подход — пилот, бесплатно</h2>
+
+  <p>
+    Мы тестируем возможность принести вам реальный результат — прибыль,
+    лиды, звонки, продажи и переход в долгосрочное сотрудничество.
+    На пилотном этапе мы смотрим текущее положение сайта и выбираем
+    страницы, которые эффективнее всего покажут себя в работе:
+    <strong>максимальный спрос × минимальная конкуренция × близость
+    к деньгам</strong>.
+  </p>
+
+  <div class="pilot-card">
+    <span class="badge">2 недели · 0&nbsp;₽</span>
+    <h3>Что делаем за 2 недели</h3>
+    <ol class="pilot-steps">
+      <li>Анализируем сайт и текущие посадочные страницы.</li>
+      <li>Подключаемся к системам аналитики — Яндекс.Метрика и Google Search Console.</li>
+      <li>Выбираем страницы под пилот и согласуем выбор с обоснованием.</li>
+      <li>Дорабатываем эти страницы и запускаем продвижение.</li>
+      <li>Через 14 дней показываем результат — рост позиций, изменение трафика, динамика звонков и заявок.</li>
+    </ol>
+  </div>
+
+  <p>
+    Через 2 недели вы видите эффект на конкретных страницах — не только
+    в позициях, но и в звонках с лидами — и принимаете решение по
+    сотрудничеству на основе фактов, а не обещаний.
+  </p>
+
+  <div class="principle">
+    <span class="tag">Принцип работы</span>
+    Мы заинтересованы в том, чтобы вы получали прибыль, а мы получали
+    прибыль с вашей прибыли. Считаем, планируем и работаем по
+    план-факту — каждое решение опирается на цифры, каждая статья
+    расхода окупается измеримым ростом.
+  </div>
+
+  <div class="approach-card">
+    <span class="tag">Как работаем</span>
+    <p>
+      Работаем с бизнес-метриками клиента: KPI, P&amp;L (прибыль/убытки),
+      стоимостью лида, план-факт. Прогнозируем результат на основе данных,
+      ставим и тестируем гипотезы, опираемся на факты — не на интуицию.
+    </p>
+    <p>
+      Делаем качественные посадочные под конкретные рекламные кампании —
+      так SEO синхронизируется с performance-каналами и работает на
+      общую воронку, а не отдельной строчкой в отчёте.
+    </p>
+    <div class="pills">
+      <span class="pill">KPI</span>
+      <span class="pill">P&amp;L</span>
+      <span class="pill">Стоимость лида</span>
+      <span class="pill">План-факт</span>
+      <span class="pill">Прогнозирование</span>
+      <span class="pill">Гипотезы и тесты</span>
+      <span class="pill">Лендинги под кампании</span>
+    </div>
+  </div>
+
+  <h2>Что измеряем</h2>
+  <ul>
+    <li>Позиции по целевым ключам.</li>
+    <li>Трафик на доработанные страницы.</li>
+    <li>Звонки и заявки — через цели Яндекс.Метрики.</li>
+  </ul>
+
+  <h2>Потенциальные зоны роста</h2>
+  <p>
+    После того как пилот покажет результат, есть несколько направлений,
+    в которых сайт может расти дальше — каждое направление выбирается
+    под ваши приоритеты и подключается отдельно.
+  </p>
+
+  <div class="growth">
+    <div class="growth-item">
+      <h4>Закрытие структурной дыры — новые посадочные</h4>
+      <p>
+        Гео-страницы по посёлкам и районам Ленобласти, размерная
+        программатика (6×8, 8×10, 10×12 и т.д.), карточки реальных
+        построенных объектов с фото и геолокацией, отдельные страницы
+        цен, отзывов и акций. Это закрывает ту часть спроса, которую
+        сейчас забирают конкуренты.
+      </p>
+    </div>
+    <div class="growth-item">
+      <h4>Отзывы и работа с репутацией</h4>
+      <p>
+        Системный сбор отзывов на ключевых площадках, работа с
+        репутационным шлейфом в выдаче, формирование социального
+        доказательства на сайте.
+      </p>
+    </div>
+    <div class="growth-item">
+      <h4>Мониторинг и реакция на алгоритмы</h4>
+      <p>
+        Отслеживание апдейтов Яндекса и Google, ранняя диагностика
+        просадок, оперативная реакция — стабильность позиций и трафика
+        важнее единичных всплесков.
+      </p>
+    </div>
+    <div class="growth-item">
+      <h4>Экспертный контент на внешних площадках</h4>
+      <p>
+        Публикация экспертных материалов на Дзене, Medium и
+        тематических площадках — формирует образ компании-эксперта в
+        нише, приводит дополнительный трафик и работает на ссылочный
+        профиль.
+      </p>
+    </div>
+    <div class="growth-item">
+      <h4>Попадание в ответы нейросетей</h4>
+      <p>
+        Генерация экспертного контента и формирование цитируемого
+        видения компании даёт попадание в ответы ИИ —
+        <strong>ChatGPT, Perplexity, Claude, Алисы</strong> и других
+        AI-поисков. Это новый канал, который только начинает приносить
+        трафик и в ближайшие годы станет основным.
+      </p>
+    </div>
+  </div>
+
+  <h2>Релевантный кейс по нише</h2>
+  <div class="case">
+    <h3>СИЖ («Строй и Живи») — каркасные домокомплекты, СПб и ЛО</h3>
+    <p>
+      Я работал с проектом СИЖ. Мы провели тестирование по одной группе
+      запросов из ниши каркасных домокомплектов в СПб и Ленобласти —
+      <strong>22 запроса</strong>. На скриншоте Топвизора видна динамика
+      позиций в Яндексе по этой группе:
+    </p>
+    <div class="legend">
+      <span><span class="sw green"></span> ТОП-3</span>
+      <span><span class="sw blue"></span> ТОП-10</span>
+      <span><span class="sw red"></span> ниже ТОП-10</span>
+    </div>
+    <p>
+      Большинство запросов после запуска работы устойчиво держится в
+      ТОП-3. Это та же ниша и тот же регион, что у вас. Живой отчёт
+      Топвизора, подтверждающий снятие позиций —
+      <a href="https://tpv.sr/uhNMUe-LI/" target="_blank" rel="noopener">tpv.sr/uhNMUe-LI</a>.
+      По запросу могу связать с заказчиком — он расскажет о подходе и
+      квалификации.
+    </p>
+    <figure>
+      <a href="https://tpv.sr/uhNMUe-LI/" target="_blank" rel="noopener" class="img-link">
+        <img src="images/Screenshot_1.png" alt="Топвизор: динамика позиций по группе запросов «домокомплекты» — проект СИЖ">
+      </a>
+      <figcaption>
+        Топвизор · СИЖ · Yandex · Санкт-Петербург · группа «Домокомплекты» (22 запроса) ·
+        <a href="https://tpv.sr/uhNMUe-LI/" target="_blank" rel="noopener">открыть живой отчёт →</a>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="contacts">
+    <h2>Контакты</h2>
+    <div class="name">Алексей Курмаз</div>
+    <div class="role">The Method Kurmaz · 11+ лет в SEO · $1M+ прибыли клиентов в месяц</div>
+    <div class="contacts-grid">
+      <div class="row">
+        <span class="label">Phone / WhatsApp</span>
+        <a href="https://wa.me/995591144897">+995 591 144 897</a>
+      </div>
+      <div class="row">
+        <span class="label">Telegram</span>
+        <a href="https://t.me/akourmaz">@akourmaz</a>
+      </div>
+      <div class="row">
+        <span class="label">Email</span>
+        <a href="mailto:akourmaz@gmail.com">akourmaz@gmail.com</a>
+      </div>
+      <div class="row">
+        <span class="label">Сайт</span>
+        <a href="https://seoagency.ge/">seoagency.ge</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 The Method Kurmaz. Подготовлено для svoi.house.
+  </footer>
+
+</div>
+</body>
+</html>
